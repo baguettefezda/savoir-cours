@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catalogue des cours en ligne de la plateforme Savoir.">
+  <title>Catalogue — Savoir</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/cours.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Savoir, accueil"><span class="brand__mark" aria-hidden="true">S</span><span>Savoir</span></a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="cours.html" aria-current="page">Catalogue</a>
+        <a href="panier.html">Panier</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenu" class="container">
+    <section class="page-head">
+      <p class="eyebrow">Catalogue</p>
+      <h1>Choisissez votre prochain cours</h1>
+      <p class="lead">Six parcours courts, conçus pour être suivis à son rythme et terminés avec un projet concret.</p>
+    </section>
+    <section class="catalogue" aria-labelledby="titre-catalogue">
+      <h2 id="titre-catalogue" class="sr-only">Liste des cours</h2>
+      <div class="toolbar">
+        <label for="recherche">Rechercher</label>
+        <input id="recherche" type="search" placeholder="Titre du cours…" autocomplete="off">
+        <label for="categorie">Catégorie</label>
+        <select id="categorie">
+          <option value="Toutes">Toutes</option>
+          <option value="Développement">Développement</option>
+          <option value="Data">Data</option>
+          <option value="Design">Design</option>
+          <option value="Marketing">Marketing</option>
+          <option value="Sécurité">Sécurité</option>
+          <option value="Gestion">Gestion</option>
+        </select>
+        <p id="compteur" class="result-count" role="status" aria-live="polite"></p>
+      </div>
+      <div id="liste-cours" class="course-grid"></div>
+      <p id="etat-vide" class="empty-state" hidden>Aucun cours ne correspond à votre recherche. Essayez un autre mot-clé.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© 2026 Savoir — projet Gestion de Projet &amp; Travail Collaboratif.</p>
+      <p><a href="contact.html">Une question ? Écrivez-nous.</a></p>
+    </div>
+  </footer>
+</body>
+</html>
