@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fiche détaillée d’un cours de la plateforme Savoir.">
+  <title>Fiche du cours — Savoir</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/fiche.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Savoir, accueil"><span class="brand__mark" aria-hidden="true">S</span><span>Savoir</span></a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="cours.html">Catalogue</a>
+        <a href="panier.html">Panier</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenu" class="container">
+    <nav class="breadcrumb" aria-label="Fil d’Ariane">
+      <a href="index.html">Accueil</a><span aria-hidden="true">/</span><a href="cours.html">Catalogue</a><span aria-hidden="true">/</span><span id="fil-cours">Fiche du cours</span>
+    </nav>
+    <article id="fiche-cours" class="fiche" aria-live="polite">
+      <p class="empty-state">Chargement du cours…</p>
+    </article>
+    <div class="fiche__extras">
+      <!-- blocs complémentaires de la fiche -->
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© 2026 Savoir — projet Gestion de Projet &amp; Travail Collaboratif.</p>
+      <p><a href="contact.html">Une question ? Écrivez-nous.</a></p>
+    </div>
+  </footer>
+</body>
+</html>
