@@ -1,24 +1,17 @@
 """Logique métier de référence de la plateforme Savoir."""
 from __future__ import annotations
-
 import json
 import unicodedata
 from pathlib import Path
-
 RACINE = Path(__file__).resolve().parent
 CHEMIN_COURS = RACINE / "data" / "cours.json"
-
-
 def charger_cours(chemin: Path = CHEMIN_COURS) -> list[dict]:
     with open(chemin, encoding="utf-8") as fichier:
         return json.load(fichier)
-
-
 def normaliser(texte: str) -> str:
     decomposition = unicodedata.normalize("NFD", texte or "")
     sans_accents = "".join(c for c in decomposition if unicodedata.category(c) != "Mn")
     return sans_accents.lower().strip()
-
 
 def formater_prix(prix: int) -> str:
     return "Gratuit" if prix == 0 else f"{prix}\u00A0DT"
