@@ -102,3 +102,7 @@ h3 { margin: 0 0 0.4rem; }
 .fiche__meta dd { margin: 0; font-weight: 700; }
 .fiche__extras { display: grid; gap: 1rem; margin-top: 1rem; }
 @media (max-width: 760px) { .fiche__grid { grid-template-columns: 1fr; } }
+.avis-cours { background: #f1f5f9; border: 1px solid var(--bord); border-left: 4px solid var(--accent); border-radius: var(--rayon); padding: 1rem 1.1rem; }
+.avis-cours h2 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+.avis-cours blockquote { margin: 0.45rem 0; padding-left: 0.7rem; color: var(--ardoise); }
+.avis-cours cite { display: block; font-style: normal; font-size: 0.85rem; font-weight: 700; color: var(--encre); margin-top: 0.15rem; }
