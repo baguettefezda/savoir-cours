@@ -102,3 +102,10 @@ h3 { margin: 0 0 0.4rem; }
 .fiche__meta dd { margin: 0; font-weight: 700; }
 .fiche__extras { display: grid; gap: 1rem; margin-top: 1rem; }
 @media (max-width: 760px) { .fiche__grid { grid-template-columns: 1fr; } }
+.message { margin: 0 0 1rem; padding: 0.7rem 0.9rem; border-radius: 9px; background: #dcfce7; color: var(--ok); border: 1px solid #86efac; font-weight: 600; }
+.panier-layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1rem; align-items: start; padding-bottom: 2rem; }
+.lignes-panier { list-style: none; padding: 0; margin: 0.6rem 0 0; display: grid; gap: 0.5rem; }
+.ligne-panier { display: grid; grid-template-columns: 1fr auto auto; gap: 0.7rem; align-items: center; padding: 0.65rem; background: #f8fafc; border: 1px solid var(--bord); border-radius: 8px; }
+.ligne-panier a { font-weight: 700; text-decoration: none; }
+.ligne-meta { display: block; font-size: 0.82rem; color: var(--ardoise); }
+@media (max-width: 760px) { .panier-layout { grid-template-columns: 1fr; } .ligne-panier { grid-template-columns: 1fr auto; } .ligne-panier button { grid-column: 1 / -1; justify-self: start; } }
