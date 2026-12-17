@@ -14,6 +14,12 @@ def charger_cours(chemin: Path = CHEMIN_COURS) -> list[dict]:
         return json.load(fichier)
 
 
+def normaliser(texte: str) -> str:
+    decomposition = unicodedata.normalize("NFD", texte or "")
+    sans_accents = "".join(c for c in decomposition if unicodedata.category(c) != "Mn")
+    return sans_accents.lower().strip()
+
+
 def formater_prix(prix: int) -> str:
     return "Gratuit" if prix == 0 else f"{prix}\u00A0DT"
 
@@ -27,9 +33,9 @@ def trouver_cours(cours: list[dict], identifiant: str) -> dict | None:
 
 
 def filtrer_cours(cours: list[dict], categorie: str = "Toutes", requete: str = "") -> list[dict]:
-    terme = requete.strip().lower()
+    terme = normaliser(requete)
     return [
         c for c in cours
         if (categorie == "Toutes" or c["categorie"] == categorie)
-        and (terme == "" or terme in c["titre"].lower())
+        and (terme == "" or terme in normaliser(c["titre"]))
     ]

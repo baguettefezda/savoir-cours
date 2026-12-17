@@ -38,6 +38,9 @@ class TestCatalogue(unittest.TestCase):
     def test_recherche_insensible_a_la_casse(self):
         self.assertEqual(len(filtrer_cours(self.cours, "Toutes", "python")), 1)
 
+    def test_recherche_insensible_aux_accents(self):
+        self.assertEqual(len(filtrer_cours(self.cours, "Toutes", "developpement")), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
