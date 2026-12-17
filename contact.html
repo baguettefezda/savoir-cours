@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contacter l’équipe de la plateforme Savoir.">
+  <title>Contact — Savoir</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/contact.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Savoir, accueil"><span class="brand__mark" aria-hidden="true">S</span><span>Savoir</span></a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="cours.html">Catalogue</a>
+        <a href="panier.html">Panier</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenu" class="container">
+    <section class="page-head">
+      <p class="eyebrow">Contact</p>
+      <h1>Une question sur un cours ?</h1>
+      <p class="lead">Écrivez-nous : l’équipe répond sous un jour ouvré. Les champs marqués d’un astérisque sont obligatoires.</p>
+    </section>
+    <div class="contact-layout">
+      <form id="formulaire-contact" class="panel formulaire-contact" novalidate>
+        <div class="champ">
+          <label for="nom">Nom complet *</label>
+          <input id="nom" name="nom" type="text" required minlength="2" autocomplete="name">
+        </div>
+        <div class="champ">
+          <label for="email">Adresse e-mail *</label>
+          <input id="email" name="email" type="email" required autocomplete="email">
+        </div>
+        <div class="champ">
+          <label for="cours">Cours concerné</label>
+          <select id="cours" name="cours">
+            <option value="">Question générale</option>
+            <option value="dev-web">Développement web moderne</option>
+            <option value="python-data">Python pour la data</option>
+            <option value="ux-design">UX Design : de l'idée au prototype</option>
+            <option value="marketing-digital">Marketing digital et réseaux sociaux</option>
+            <option value="cybersecurite">Fondamentaux de la cybersécurité</option>
+            <option value="gestion-projet">Gestion de projet agile</option>
+          </select>
+        </div>
+        <div class="champ">
+          <label for="message">Message *</label>
+          <textarea id="message" name="message" rows="5" required minlength="10"></textarea>
+        </div>
+        <div class="champ champ--case">
+          <input id="consentement" name="consentement" type="checkbox" required>
+          <label for="consentement">J’accepte d’être recontacté(e) au sujet de ma demande. *</label>
+        </div>
+        <p id="statut-contact" class="message" role="status" aria-live="polite" hidden></p>
+        <button class="btn btn--primary btn--full" type="submit">Envoyer le message</button>
+      </form>
+      <aside class="panel contact-infos" aria-labelledby="titre-coordonnees">
+        <h2 id="titre-coordonnees">Coordonnées</h2>
+        <p>Equipe Savoir<br>contact@savoir.example<br>Lun–ven, 9 h–17 h</p>
+        <p>Pour une question sur votre panier, indiquez les cours concernés dans votre message.</p>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© 2026 Savoir — projet Gestion de Projet &amp; Travail Collaboratif.</p>
+      <p><a href="contact.html">Une question ? Écrivez-nous.</a></p>
+    </div>
+  </footer>
+</body>
+</html>

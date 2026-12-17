@@ -1,5 +1,5 @@
 import unittest
-from outils import charger_cours, filtrer_cours, formater_duree, formater_prix, trouver_cours
+from outils import charger_cours, filtrer_cours, formater_duree, formater_prix, trouver_cours, valider_contact, valider_email
 class TestCatalogue(unittest.TestCase):
     def setUp(self):
         self.cours = charger_cours()
@@ -26,5 +26,18 @@ class TestCatalogue(unittest.TestCase):
         self.assertEqual(len(filtrer_cours(self.cours, "Toutes", "python")), 1)
     def test_recherche_insensible_aux_accents(self):
         self.assertEqual(len(filtrer_cours(self.cours, "Toutes", "developpement")), 1)
+class TestContact(unittest.TestCase):
+    def test_email_valide(self):
+        self.assertTrue(valider_email("safa@exemple.tn"))
+    def test_email_sans_domaine(self):
+        self.assertFalse(valider_email("safa@"))
+        self.assertFalse(valider_email("safa@exemple"))
+    def test_email_avec_espace(self):
+        self.assertFalse(valider_email("safa esp@exemple.tn"))
+        self.assertFalse(valider_email("safa@exemple .tn"))
+    def test_contact_valide(self):
+        self.assertEqual(valider_contact("Safa Jelliti", "safa@exemple.tn", "Bonjour, une question sur le cours."), [])
+    def test_contact_incomplet(self):
+        self.assertEqual(valider_contact("S", "sans-arobase", "Court"), ["nom", "email", "message"])
 if __name__ == "__main__":
     unittest.main()

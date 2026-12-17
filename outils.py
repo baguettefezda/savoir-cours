@@ -1,6 +1,7 @@
 """Logique métier de référence de la plateforme Savoir."""
 from __future__ import annotations
 import json
+import re
 import unicodedata
 from pathlib import Path
 RACINE = Path(__file__).resolve().parent
@@ -32,3 +33,21 @@ def filtrer_cours(cours: list[dict], categorie: str = "Toutes", requete: str = "
         if (categorie == "Toutes" or c["categorie"] == categorie)
         and (terme == "" or terme in normaliser(c["titre"]))
     ]
+
+
+REGEX_EMAIL = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
+
+
+def valider_email(email: str) -> bool:
+    return bool(REGEX_EMAIL.match((email or "").strip()))
+
+
+def valider_contact(nom: str, email: str, message: str) -> list[str]:
+    erreurs: list[str] = []
+    if len((nom or "").strip()) < 2:
+        erreurs.append("nom")
+    if not valider_email(email):
+        erreurs.append("email")
+    if len((message or "").strip()) < 10:
+        erreurs.append("message")
+    return erreurs
