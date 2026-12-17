@@ -113,3 +113,6 @@ h3 { margin: 0 0 0.4rem; }
 .avis-cours h2 { font-size: 1.1rem; margin-bottom: 0.5rem; }
 .avis-cours blockquote { margin: 0.45rem 0; padding-left: 0.7rem; color: var(--ardoise); }
 .avis-cours cite { display: block; font-style: normal; font-size: 0.85rem; font-weight: 700; color: var(--encre); margin-top: 0.15rem; }
+.avantages-cours { background: var(--carte); border: 1px solid var(--bord); border-radius: var(--rayon); padding: 1rem 1.1rem; }
+.avantages-cours h2 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+.avantages-cours ul { margin: 0; padding-left: 1.2rem; color: var(--ardoise); display: grid; gap: 0.3rem; }
