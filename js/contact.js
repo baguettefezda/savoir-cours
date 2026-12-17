@@ -1,3 +1,5 @@
+const REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 function afficherStatut(message, type) {
   const statut = document.querySelector('#statut-contact');
   if (!statut) return;
@@ -11,7 +13,7 @@ function validerFormulaire(donnees) {
   const email = donnees.email.trim();
   const message = donnees.message.trim();
   if (nom.length < 2) return 'Merci d’indiquer votre nom (2 caractères minimum).';
-  if (!email.includes('@')) return 'Merci de saisir une adresse e-mail valide.';
+  if (!REGEX_EMAIL.test(email)) return 'Merci de saisir une adresse e-mail valide.';
   if (message.length < 10) return 'Votre message doit contenir au moins 10 caractères.';
   if (!donnees.consentement) return 'Merci d’accepter d’être recontacté(e) au sujet de votre demande.';
   return '';

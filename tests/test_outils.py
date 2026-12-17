@@ -29,6 +29,12 @@ class TestCatalogue(unittest.TestCase):
 class TestContact(unittest.TestCase):
     def test_email_valide(self):
         self.assertTrue(valider_email("safa@exemple.tn"))
+    def test_email_sans_domaine(self):
+        self.assertFalse(valider_email("safa@"))
+        self.assertFalse(valider_email("safa@exemple"))
+    def test_email_avec_espace(self):
+        self.assertFalse(valider_email("safa esp@exemple.tn"))
+        self.assertFalse(valider_email("safa@exemple .tn"))
     def test_contact_valide(self):
         self.assertEqual(valider_contact("Safa Jelliti", "safa@exemple.tn", "Bonjour, une question sur le cours."), [])
     def test_contact_incomplet(self):
