@@ -48,6 +48,14 @@ Ouvrir <http://localhost:8000>.
 python3 -m unittest discover -s tests -v
 ```
 
+La suite doit afficher `Ran 16 tests` puis `OK`. Avant chaque Pull Request, vérifier aussi l'absence de marqueur de conflit :
+
+```bash
+grep -RInE '^(<<<<<<<|=======|>>>>>>>)' --exclude-dir=.git .
+```
+
+La commande ne doit rien afficher.
+
 ## Structure
 
 ```text
